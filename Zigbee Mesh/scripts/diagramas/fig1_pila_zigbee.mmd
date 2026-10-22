@@ -1,0 +1,12 @@
+flowchart TB
+    APP["Aplicación<br/>coordinator.c · router.c · end_device.c"]
+    ZCL["ZCL (Zigbee Cluster Library)<br/>Basic 0x0000 · Identify 0x0003 · Temperatura 0x0402 · Humedad 0x0405"]
+    AF["AF (Application Framework)<br/>endpoints · descriptores"]
+    ZDO["ZDO<br/>Device Announce · BDB commissioning · seguridad"]
+    APS["APS (Application Support)<br/>direccionamiento por endpoint · cifrado APS"]
+    NWK["NWK (red)<br/>direcciones de 16 bits · enrutamiento en malla · network key AES-128-CCM"]
+    MAC["MAC IEEE 802.15.4<br/>CSMA-CA · ACK · polling de nodos sleepy"]
+    PHY["PHY IEEE 802.15.4<br/>2.4 GHz · canales 11-26 · O-QPSK 250 kbit/s"]
+    APP --> ZCL --> AF --> APS --> NWK --> MAC --> PHY
+    ZDO --- AF
+    ZDO --- APS

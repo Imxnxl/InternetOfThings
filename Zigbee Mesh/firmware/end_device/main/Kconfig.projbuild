@@ -1,0 +1,11 @@
+menu "Zigbee Mesh - End Device"
+
+    config ZED_SLEEP_PERIOD_S
+        int "Periodo de deep sleep (s)"
+        range 5 3600
+        default 30
+        help
+            Tiempo que el end device duerme entre reportes. Debe ser menor que el
+            End Device Timeout (64 min) para que el padre no lo dé de baja.
+
+endmenu

@@ -1,0 +1,22 @@
+# idf.py size - coordinator (ESP-IDF v6.1, esp32c6)
+
+coordinator.bin binary size 0x7ec80 bytes. Smallest app partition is 0xeb000 bytes. 0x6c380 bytes (46%) free.
+Bootloader binary size 0x5650 bytes. 0x29b0 bytes (33%) free.
+
+Memory Type Usage Summary
+┌─────────────────────┬──────────────┬──────────┬────────────────┬───────────────┐
+│ Memory Type/Section │ Used [bytes] │ Used [%] │ Remain [bytes] │ Total [bytes] │
+├─────────────────────┼──────────────┼──────────┼────────────────┼───────────────┤
+│ Flash Code          │       447822 │          │                │               │
+│    .text            │       385358 │          │                │               │
+│    .rodata          │        61936 │          │                │               │
+│    .init_array      │          256 │          │                │               │
+│    .appdesc         │          256 │          │                │               │
+│    .tdata           │           16 │          │                │               │
+│ DIRAM               │        81145 │    17.95 │         370967 │        452112 │
+│    .text            │        58662 │    12.98 │                │               │
+│    .data            │        12707 │     2.81 │                │               │
+│    .bss             │         9776 │     2.16 │                │               │
+│ LP SRAM             │           24 │     0.15 │          16360 │         16384 │
+│    .rtc_reserved    │           24 │     0.15 │                │               │
+└─────────────────────┴──────────────┴──────────┴────────────────┴───────────────┘

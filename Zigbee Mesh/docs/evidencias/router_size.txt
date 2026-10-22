@@ -1,0 +1,22 @@
+# idf.py size - router (ESP-IDF v6.1, esp32c6)
+
+router.bin binary size 0x7f750 bytes. Smallest app partition is 0xeb000 bytes. 0x6b8b0 bytes (46%) free.
+Bootloader binary size 0x5650 bytes. 0x29b0 bytes (33%) free.
+
+Memory Type Usage Summary
+┌─────────────────────┬──────────────┬──────────┬────────────────┬───────────────┐
+│ Memory Type/Section │ Used [bytes] │ Used [%] │ Remain [bytes] │ Total [bytes] │
+├─────────────────────┼──────────────┼──────────┼────────────────┼───────────────┤
+│ Flash Code          │       450234 │          │                │               │
+│    .text            │       387050 │          │                │               │
+│    .rodata          │        62656 │          │                │               │
+│    .init_array      │          256 │          │                │               │
+│    .appdesc         │          256 │          │                │               │
+│    .tdata           │           16 │          │                │               │
+│ DIRAM               │        81155 │    17.95 │         370957 │        452112 │
+│    .text            │        58956 │    13.04 │                │               │
+│    .data            │        12767 │     2.82 │                │               │
+│    .bss             │         9432 │     2.09 │                │               │
+│ LP SRAM             │           24 │     0.15 │          16360 │         16384 │
+│    .rtc_reserved    │           24 │     0.15 │                │               │
+└─────────────────────┴──────────────┴──────────┴────────────────┴───────────────┘

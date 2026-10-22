@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    participant App as Aplicación (ZR)
+    participant BDB as Stack Zigbee (BDB)
+    participant ZC as Coordinador (0x0000)
+    App->>App: th_sensor_init()
+    App->>BDB: esp_zigbee_init() + endpoint 10 + esp_zigbee_start()
+    BDB-->>App: SKIP_STARTUP → INITIALIZATION
+    BDB-->>App: DEVICE_FIRST_START (factory new)
+    App->>BDB: NETWORK_STEERING
+    BDB->>ZC: Beacon request / Association / Device Announce
+    BDB-->>App: EZB_BDB_SIGNAL_STEERING (éxito)
+    App->>App: crea la tarea de reporte
+    loop cada CONFIG_ROUTER_REPORT_INTERVAL_S (10 s)
+        App->>App: th_sensor_read()
+        App->>BDB: lock + ezb_zcl_set_attr_value() ×2
+        App->>BDB: ezb_zcl_report_attr_cmd_req() ×2 (dst 0x0000, ep 1)
+        BDB->>ZC: Report Attributes 0x0402 / 0x0405
+    end

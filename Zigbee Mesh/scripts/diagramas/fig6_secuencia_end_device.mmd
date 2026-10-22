@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    participant HW as ESP32-C6 (RTC)
+    participant App as Aplicación (ZED)
+    participant BDB as Stack Zigbee (BDB)
+    participant P as Padre (ZC o ZR)
+    HW->>App: wakeup (timer o GPIO7)
+    App->>App: th_sensor_read() antes de iniciar el stack
+    App->>BDB: esp_zigbee_init() + rx_on_when_idle = false + esp_zigbee_start()
+    alt primera vez (factory new)
+        BDB-->>App: DEVICE_FIRST_START
+        App->>BDB: NETWORK_STEERING
+        BDB->>P: Association + Device Announce
+        BDB-->>App: EZB_BDB_SIGNAL_STEERING (éxito)
+    else red guardada en NVS
+        BDB-->>App: EZB_BDB_SIGNAL_DEVICE_REBOOT (éxito)
+    end
+    App->>BDB: ezb_zcl_report_attr_cmd_req() ×2 (sin default response)
+    BDB->>P: Report Attributes → reenvío al ZC (0x0000)
+    App->>App: esp_timer de 2 s
+    App->>HW: esp_deep_sleep_start() (CONFIG_ZED_SLEEP_PERIOD_S = 30 s)

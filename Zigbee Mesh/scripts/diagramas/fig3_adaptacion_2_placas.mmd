@@ -1,0 +1,8 @@
+flowchart TB
+    subgraph F1["Fase 1"]
+        A1["Placa A<br/>Coordinador ZC"] <-->|"reportes 0x0402 / 0x0405"| B1["Placa B<br/>Router ZR<br/>(USB, siempre escuchando)"]
+    end
+    subgraph F2["Fase 2 (placa B con erase-flash y nuevo firmware)"]
+        A2["Placa A<br/>Coordinador ZC"] <-->|"reportes cada 30 s"| B2["Placa B<br/>End Device ZED sleepy<br/>(deep sleep)"]
+    end
+    F1 --> F2

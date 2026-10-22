@@ -1,0 +1,28 @@
+menu "Sensor de temperatura y humedad (th_sensor)"
+
+    choice TH_SENSOR_TYPE
+        prompt "Tipo de sensor"
+        default TH_SENSOR_INTERNAL_SIM
+        help
+            Fuente de las lecturas que reportan el router y el end device.
+
+        config TH_SENSOR_INTERNAL_SIM
+            bool "Sin sensor externo: temperatura interna del chip + humedad simulada"
+
+        config TH_SENSOR_DHT11
+            bool "DHT11"
+
+        config TH_SENSOR_DHT22
+            bool "DHT22 / AM2302"
+    endchoice
+
+    config TH_SENSOR_DHT_GPIO
+        int "GPIO de datos del DHT"
+        depends on TH_SENSOR_DHT11 || TH_SENSOR_DHT22
+        range 0 30
+        default 2
+        help
+            En el ESP32-C6 evita GPIO 7 (wakeup del ZED), 8 (LED), 9 (BOOT),
+            12/13 (USB) y 16/17 (UART0).
+
+endmenu

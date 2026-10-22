@@ -1,0 +1,9 @@
+# Variante de prueba: router compilado con CONFIG_TH_SENSOR_DHT11=y (GPIO 2), ESP-IDF v6.1
+# CONFIG_TH_SENSOR_INTERNAL_SIM is not set
+CONFIG_TH_SENSOR_DHT11=y
+# CONFIG_TH_SENSOR_DHT22 is not set
+CONFIG_TH_SENSOR_DHT_GPIO=2
+[840/883] Building C object esp-idf/th_sensor/CMakeFiles/__idf_th_sensor.dir/src/th_sensor.c.obj
+router.bin binary size 0x7ee50 bytes. Smallest app partition is 0xeb000 bytes. 0x6c1b0 bytes (46%) free.
+Project build complete. To flash, run:
+warnings: 0

@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    participant App as Aplicación (ZC)
+    participant BDB as Stack Zigbee (BDB/ZDO)
+    participant Red as Nodos (ZR / ZED)
+    App->>BDB: esp_zigbee_init() + endpoint 1 + esp_zigbee_start()
+    BDB-->>App: EZB_ZDO_SIGNAL_SKIP_STARTUP
+    App->>BDB: commissioning INITIALIZATION
+    BDB-->>App: DEVICE_FIRST_START (factory new)
+    App->>BDB: NETWORK_FORMATION
+    BDB-->>App: EZB_BDB_SIGNAL_FORMATION (PAN ID, canal)
+    App->>BDB: NETWORK_STEERING (abre la red 180 s)
+    BDB-->>App: PERMIT_JOIN_STATUS (180 s)
+    Red->>BDB: Association / Transport Key
+    BDB-->>App: EZB_ZDO_SIGNAL_DEVICE_ANNCE (short, IEEE, capability)
+    Red->>BDB: ZCL Report Attributes (0x0402 y 0x0405)
+    BDB-->>App: EZB_ZCL_CORE_REPORT_ATTR_CB_ID
+    App->>App: imprime DATA {"src","role","temp","hum","rssi"}

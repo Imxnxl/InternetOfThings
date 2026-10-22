@@ -1,0 +1,25 @@
+menu "Zigbee Mesh - Red"
+
+    config ZB_MESH_PRIMARY_CHANNEL
+        int "Canal Zigbee primario"
+        range 11 26
+        default 13
+        help
+            Canal IEEE 802.15.4 en el que el coordinador forma la red y en el que
+            el router y el end device la buscan primero.
+
+    config ZB_MESH_SECONDARY_CHANNEL_MASK
+        hex "Mascara de canales secundarios"
+        default 0x07FFF800
+        help
+            Canales de respaldo (bit n = canal n). Por defecto, todos (11-26).
+
+    config ZB_MESH_ZC_ENDPOINT
+        int "Endpoint del coordinador"
+        range 1 240
+        default 1
+        help
+            Endpoint del coordinador al que el router y el end device envian
+            sus reportes de temperatura y humedad. Debe ser igual en los 3 roles.
+
+endmenu

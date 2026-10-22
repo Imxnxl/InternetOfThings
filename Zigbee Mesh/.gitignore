@@ -1,0 +1,25 @@
+# ESP-IDF: lo que genera la compilacion y lo que descarga el gestor de
+# componentes (espressif/esp-zigbee-lib). dependencies.lock si se sube.
+firmware/*/build/
+firmware/*/managed_components/
+firmware/*/sdkconfig
+firmware/*/sdkconfig.old
+
+# Registros completos de compilacion: traen rutas locales del equipo.
+# Lo que importa (tamanos y avisos) esta en docs/evidencias/*.txt
+docs/evidencias/*_build.log
+
+# Portada con nombres y numeros de control: solo para la entrega, no se publica
+docs/portada.yaml
+docs/*_entrega.docx
+
+# Python
+__pycache__/
+*.pyc
+
+# Ficheros temporales de Word mientras un documento esta abierto
+~$*
+
+# El enunciado del profesor no se redistribuye (mismo criterio que en las
+# practicas anteriores).
+Practica.pdf

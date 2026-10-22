@@ -1,0 +1,12 @@
+menu "Zigbee Mesh - Router"
+
+    config ROUTER_REPORT_INTERVAL_S
+        int "Periodo de reporte (s)"
+        range 5 3600
+        default 10
+        help
+            Cada cuántos segundos el router lee el sensor y reporta temperatura
+            y humedad al coordinador. El mínimo de 5 s respeta el tiempo entre
+            lecturas del DHT22 (2 s).
+
+endmenu

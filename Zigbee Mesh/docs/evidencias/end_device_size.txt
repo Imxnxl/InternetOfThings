@@ -1,0 +1,26 @@
+# idf.py size - end_device (ESP-IDF v6.1, esp32c6)
+
+end_device.bin binary size 0x7bb90 bytes. Smallest app partition is 0xeb000 bytes. 0x6f470 bytes (47%) free.
+Bootloader binary size 0x5880 bytes. 0x2780 bytes (31%) free.
+
+Memory Type Usage Summary
+┌─────────────────────┬──────────────┬──────────┬────────────────┬───────────────┐
+│ Memory Type/Section │ Used [bytes] │ Used [%] │ Remain [bytes] │ Total [bytes] │
+├─────────────────────┼──────────────┼──────────┼────────────────┼───────────────┤
+│ Flash Code          │       426590 │          │                │               │
+│    .text            │       362730 │          │                │               │
+│    .rodata          │        63332 │          │                │               │
+│    .init_array      │          256 │          │                │               │
+│    .appdesc         │          256 │          │                │               │
+│    .tdata           │           16 │          │                │               │
+│ DIRAM               │        89451 │    19.79 │         362661 │        452112 │
+│    .text            │        66892 │     14.8 │                │               │
+│    .data            │        13023 │     2.88 │                │               │
+│    .bss             │         9536 │     2.11 │                │               │
+│ LP SRAM             │          192 │     1.17 │          16192 │         16384 │
+│    .text            │           92 │     0.56 │                │               │
+│    .rtc_reserved    │           40 │     0.24 │                │               │
+│    .force_slow      │           36 │     0.22 │                │               │
+│    .data            │           20 │     0.12 │                │               │
+│    .force_fast      │            4 │     0.02 │                │               │
+└─────────────────────┴──────────────┴──────────┴────────────────┴───────────────┘
