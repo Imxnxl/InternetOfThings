@@ -1,0 +1,30 @@
+# ESP-IDF: lo que genera la compilacion y lo que descarga el gestor de
+# componentes (ethernet_init, que pide protocol_examples_common).
+firmware/*/build/
+firmware/*/build_qemu/
+firmware/*/managed_components/
+firmware/*/dependencies.lock
+# sdkconfig guarda el SSID y la contrasena de la red Wi-Fi: no se sube.
+firmware/*/sdkconfig
+firmware/*/sdkconfig.old
+# Imagen de flash para QEMU (se regenera)
+firmware/*/qemu_flash.bin
+
+# Registros completos de compilacion: traen rutas locales del equipo.
+# Lo que importa esta en docs/evidencias/*.txt
+docs/evidencias/*_build.log
+
+# Portada con nombres y numeros de control: solo para la entrega, no se publica
+docs/portada.yaml
+docs/*_entrega.docx
+
+# Python
+__pycache__/
+*.pyc
+
+# Ficheros temporales de Word mientras un documento esta abierto
+~$*
+
+# El enunciado del profesor no se redistribuye (mismo criterio que en las
+# practicas anteriores).
+Practica.pdf

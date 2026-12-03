@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    participant App as app_main()
+    participant NVS as NVS flash
+    participant Net as esp_netif + event loop
+    participant Ex as example_connect()
+    participant WiFi as Driver Wi-Fi (STA)
+    participant AP as Punto de acceso / router
+    App->>NVS: nvs_flash_init()
+    App->>Net: esp_netif_init() / esp_event_loop_create_default()
+    App->>Ex: example_connect()
+    Ex->>WiFi: esp_wifi_init / set_config(SSID, clave) / start
+    WiFi->>AP: escaneo, autenticacion y asociacion (WPA2)
+    AP-->>WiFi: conectado (WIFI_EVENT_STA_CONNECTED)
+    WiFi->>AP: DHCP Discover / Request
+    AP-->>Net: IP, mascara y gateway (IP_EVENT_STA_GOT_IP)
+    Net-->>Ex: evento GOT_IP
+    Ex-->>App: ESP_OK
+    App->>Net: esp_netif_get_handle_from_ifkey("WIFI_STA_DEF")
+    App->>Net: esp_netif_get_ip_info()
+    Net-->>App: ip, netmask, gw
+    App->>App: printf IP / Net mask / Gateway

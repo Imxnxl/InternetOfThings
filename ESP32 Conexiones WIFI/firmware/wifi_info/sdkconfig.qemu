@@ -1,0 +1,10 @@
+# Variante para el emulador QEMU (ESP32): QEMU no emula Wi-Fi, asi que
+# example_connect() usa la Ethernet emulada (OpenCores Ethernet) con DHCP.
+# Ver scripts/qemu.ps1.
+CONFIG_IDF_TARGET="esp32"
+CONFIG_EXAMPLE_CONNECT_WIFI=n
+CONFIG_EXAMPLE_CONNECT_ETHERNET=y
+CONFIG_EXAMPLE_CONNECT_IPV6=n
+CONFIG_ETHERNET_OPENETH_SUPPORT=y
+CONFIG_ETHERNET_INTERNAL_SUPPORT=n
+CONFIG_ETHERNET_SPI_SUPPORT=n

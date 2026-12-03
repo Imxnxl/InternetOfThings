@@ -1,0 +1,78 @@
+ets Jul 29 2019 12:21:46
+rst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15820
+load:0x40080400,len:3920
+entry 0x40080644
+I (1204) boot: ESP-IDF v6.0.2 2nd stage bootloader
+I (1240) boot: compile time Dec  2 2026 23:03:42
+I (1270) boot: Multicore bootloader
+I (1426) boot: chip revision: v0.0
+I (1482) boot.esp32: SPI Speed      : 40MHz
+I (1513) boot.esp32: SPI Mode       : DIO
+I (1542) boot.esp32: SPI Flash Size : 2MB
+I (1602) boot: Enabling RNG early entropy source...
+I (1668) boot: Partition Table:
+I (1689) boot: ## Label            Usage          Type ST Offset   Length
+I (1720) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (1742) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (1761) boot:  2 factory          factory app      00 00 00010000 00100000
+I (1796) boot: End of partition table
+I (1933) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0f980h ( 63872) map
+I (2097) esp_image: segment 1: paddr=0001f9a8 vaddr=3ffb0000 size=00670h (  1648) load
+I (2191) esp_image: segment 2: paddr=00020020 vaddr=400d0020 size=29dech (171500) map
+I (2327) esp_image: segment 3: paddr=00049e14 vaddr=3ffb0670 size=0253ch (  9532) load
+I (2415) esp_image: segment 4: paddr=0004c358 vaddr=40080000 size=0bb2ch ( 47916) load
+I (2512) esp_image: segment 5: paddr=00057e8c vaddr=50000000 size=00028h (    40) load
+I (2747) boot: Loaded app from partition at offset 0x10000
+I (2768) boot: Disabling RNG early entropy source...
+I (2840) cpu_start: Multicore app
+I (5184) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (5213) cpu_start: Pro cpu start user code
+I (5228) cpu_start: cpu freq: 160000000 Hz
+I (5239) app_init: Application information:
+I (5251) app_init: Project name:     wifi_info
+I (5264) app_init: App version:      30b1736
+I (5277) app_init: Compile time:     Dec  2 2026 23:03:21
+I (5293) app_init: ELF file SHA256:  7dc534b6f...
+I (5306) app_init: ESP-IDF:          v6.0.2
+I (5318) efuse_init: Min chip rev:     v0.0
+I (5332) efuse_init: Max chip rev:     v3.99 
+I (5345) efuse_init: Chip rev:         v0.0
+I (5359) heap_init: Initializing. RAM available for dynamic allocation:
+I (5383) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (5399) heap_init: At 3FFB4048 len 0002BFB8 (175 KiB): DRAM
+I (5420) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (5439) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (5455) heap_init: At 4008BB2C len 000144D4 (81 KiB): IRAM
+I (5556) spi_flash: detected chip: gd
+I (5588) spi_flash: flash io: dio
+W (5619) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (5689) main_task: Started on CPU0
+I (5709) main_task: Calling app_main()
+I (7699) esp_eth.netif.netif_glue: 52:54:00:12:34:56
+I (7729) esp_eth.netif.netif_glue: ethernet attached to netif
+I (7849) ethernet_init: Ethernet(OPENETH[0,0]) Started
+I (7869) ethernet_connect: Waiting for IP(s).
+E (7879) esp_eth: esp_eth_ioctl(533): add mac address to filter not supported
+E (7909) esp_eth.netif.netif_glue: eth_set_mac_filter(56): failed to add mac filter
+E (7939) esp_netif_lwip: Failed to add multicast filter for IPv4
+I (7959) ethernet_init: Ethernet(OPENETH[0,0]) Link Up
+I (7969) ethernet_init: Ethernet(OPENETH[0,0]) HW Addr 52:54:00:12:34:56
+I (7989) ethernet_init: Ethernet Speed: 100Mbps, full duplex
+I (9029) esp_netif_handlers: example_netif_eth ip: 10.0.2.15, mask: 255.255.255.0, gw: 10.0.2.2
+I (9069) ethernet_connect: Got IPv4 event: Interface "example_netif_eth" address: 10.0.2.15
+I (9089) example_common: Connected to example_netif_eth
+I (9119) example_common: - IPv4 address: 10.0.2.15,
+************************************************************
+Interfaz  : ETH_DEF
+MAC       : 52:54:00:12:34:56
+IP        : 10.0.2.15
+Net mask  : 255.255.255.0
+Gateway   : 10.0.2.2
+************************************************************
+I (9249) wifi_info: Conexion lista
+I (9269) main_task: Returned from app_main()

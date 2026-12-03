@@ -1,0 +1,22 @@
+                            Memory Type Usage Summary                             
+┌─────────────────────┬──────────────┬──────────┬────────────────┬───────────────┐
+│ Memory Type/Section │ Used [bytes] │ Used [%] │ Remain [bytes] │ Total [bytes] │
+├─────────────────────┼──────────────┼──────────┼────────────────┼───────────────┤
+│ Flash Code          │       781770 │          │                │               │
+│    .text            │       657846 │          │                │               │
+│    .rodata          │       123396 │          │                │               │
+│    .init_array      │          256 │          │                │               │
+│    .appdesc         │          256 │          │                │               │
+│    .tdata           │           16 │          │                │               │
+│ DIRAM               │       135622 │     30.0 │         316490 │        452112 │
+│    .text            │        98358 │    21.76 │                │               │
+│    .bss             │        22064 │     4.88 │                │               │
+│    .data            │        15200 │     3.36 │                │               │
+│ LP SRAM             │           24 │     0.15 │          16360 │         16384 │
+│    .rtc_reserved    │           24 │     0.15 │                │               │
+└─────────────────────┴──────────────┴──────────┴────────────────┴───────────────┘
+Total image size: 895072 bytes (.bin may be padded larger)
+Note: The reported total sizes may be smaller than those in the technical reference manual due to reserved memory and 
+application configuration. The total flash size available for the application is not included by default, as it cannot 
+be reliably determined due to the presence of other data like the bootloader, partition table, and application 
+partition size.

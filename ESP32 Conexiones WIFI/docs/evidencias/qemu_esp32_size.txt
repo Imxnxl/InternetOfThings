@@ -1,0 +1,25 @@
+                             Memory Type Usage Summary                              
+┌───────────────────────┬──────────────┬──────────┬────────────────┬───────────────┐
+│ Memory Type/Section   │ Used [bytes] │ Used [%] │ Remain [bytes] │ Total [bytes] │
+├───────────────────────┼──────────────┼──────────┼────────────────┼───────────────┤
+│ Flash Code            │       171498 │          │                │               │
+│    .text              │       171498 │          │                │               │
+│ Flash Data            │        63872 │          │                │               │
+│    .rodata            │        63600 │          │                │               │
+│    .appdesc           │          256 │          │                │               │
+│    .tdata             │           16 │          │                │               │
+│ IRAM                  │        47915 │    36.56 │          83157 │        131072 │
+│    .text              │        46887 │    35.77 │                │               │
+│    .vectors           │         1028 │     0.78 │                │               │
+│ DRAM                  │        16452 │      9.1 │         164284 │        180736 │
+│    .data              │        11180 │     6.19 │                │               │
+│    .bss               │         5272 │     2.92 │                │               │
+│ RTC SLOW              │           64 │     0.78 │           8128 │          8192 │
+│    .force_slow        │           40 │     0.49 │                │               │
+│    .rtc_slow_reserved │           24 │     0.29 │                │               │
+└───────────────────────┴──────────────┴──────────┴────────────────┴───────────────┘
+Total image size: 294505 bytes (.bin may be padded larger)
+Note: The reported total sizes may be smaller than those in the technical reference manual due to reserved memory and 
+application configuration. The total flash size available for the application is not included by default, as it cannot 
+be reliably determined due to the presence of other data like the bootloader, partition table, and application 
+partition size.

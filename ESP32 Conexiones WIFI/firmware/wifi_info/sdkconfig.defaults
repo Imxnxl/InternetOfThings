@@ -1,0 +1,9 @@
+# Placa: ESP32-C6
+CONFIG_IDF_TARGET="esp32c6"
+
+# Conexion por Wi-Fi (protocol_examples_common). El SSID y la contrasena se
+# configuran con idf.py menuconfig -> Example Connection Configuration y quedan
+# en sdkconfig, que no se sube al repositorio.
+CONFIG_EXAMPLE_CONNECT_WIFI=y
+CONFIG_EXAMPLE_CONNECT_ETHERNET=n
+CONFIG_EXAMPLE_CONNECT_IPV6=n
