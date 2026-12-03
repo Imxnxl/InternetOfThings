@@ -9,6 +9,7 @@
 | [`Potenciometro con salida PWM/`](<Potenciometro con salida PWM>) | Entrada analógica y salida PWM en el ESP32‑C6: un potenciómetro leído con el ADC de 12 bits regula el brillo de un LED |
 | [`Protocolo ligero para IoT MQTT/`](<Protocolo ligero para IoT MQTT>) | MQTT con ESP‑IDF v6.1 en el ESP32‑C6: publica la temperatura del chip y, como suscriptor, recibe comandos al instante para un LED, a través de un broker MQTT público con un tablero web (el firmware también sirve para ThingSpeak) |
 | [`Zigbee Mesh/`](<Zigbee Mesh>) | Red Zigbee en malla con esp-zigbee-sdk v2 en el ESP32‑C6: coordinador, router y end device *sleepy* (*deep sleep*) que reportan temperatura y humedad; con dos placas, en dos fases |
+| [`BLE bleprph control del LED interno/`](<BLE bleprph control del LED interno>) | Bluetooth LE con NimBLE (ejemplo `bleprph`) en el ESP32‑C6: el celular cambia el color del LED RGB WS2812 escribiendo un byte y recibe por *Notify* el estado del botón BOOT; incluye un simulador web |
 
 ## Licencia
 

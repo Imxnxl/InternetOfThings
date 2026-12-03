@@ -1,0 +1,28 @@
+# ESP-IDF: lo que genera la compilacion y lo que descarga el gestor de
+# componentes (espressif/led_strip).
+firmware/*/build/
+firmware/*/managed_components/
+firmware/*/sdkconfig
+firmware/*/sdkconfig.old
+# dependencies.lock no se sube: guarda la ruta local de ESP-IDF para
+# nimble_peripheral_utils y se regenera al compilar.
+firmware/*/dependencies.lock
+
+# Registros completos de compilacion: traen rutas locales del equipo.
+# Lo que importa esta en docs/evidencias/*.txt
+docs/evidencias/*_build.log
+
+# Portada con nombres y numeros de control: solo para la entrega, no se publica
+docs/portada.yaml
+docs/*_entrega.docx
+
+# Python
+__pycache__/
+*.pyc
+
+# Ficheros temporales de Word mientras un documento esta abierto
+~$*
+
+# El enunciado del profesor no se redistribuye (mismo criterio que en las
+# practicas anteriores).
+Practica.pdf

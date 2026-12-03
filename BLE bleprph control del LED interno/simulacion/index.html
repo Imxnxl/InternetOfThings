@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulador ESP32-C6 BLE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: banco de laboratorio, preciso y didáctico.
+   IDEA: la mesa de trabajo: placa a la izquierda, celular a la derecha, monitor serie abajo.
+   PICTURE: la DevKitC-1 dibujada en SVG con LED RGB vivo y botón BOOT que se puede mantener presionado.
+   COLOUR and TYPE: PCB negro, serigrafía blanca, cobre dorado; IBM Plex Sans + Plex Mono para el log.
+   LAYOUT: placa + teléfono en una fila (apilado en móvil), monitor serie a lo ancho. */
+:root{color-scheme:light dark;--bg:light-dark(#e9ecef,#0d1114);--ink:light-dark(#14181c,#e7ecef);--mute:light-dark(#56606a,#9aa6b0);--panel:light-dark(#ffffff,#161c21);--line:light-dark(#cfd5db,#2a333b);--cu:#c9a24a;--acc:#1f6feb;--pcb:#121417}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mute);margin:0;max-width:70ch}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.bench{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;margin-top:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{font-size:17px;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{font:600 13px "IBM Plex Mono",monospace;padding:2px 10px;border-radius:99px;background:var(--bg);color:var(--mute)}
+.pill.on{background:#1a7f37;color:#fff}
+#board{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none;touch-action:none}
+.hw{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--mute)}button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+.phone{background:#0b0e11;border-radius:34px;padding:14px;border:1px solid #2a333b;box-shadow:0 20px 40px -20px #0008}
+.scr{background:#fff;color:#1b1f24;border-radius:22px;min-height:520px;overflow:hidden;display:flex;flex-direction:column}
+.bar{background:#0a5ea8;color:#fff;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bar button{min-height:36px;background:#ffffff22;border-color:#ffffff55;color:#fff;font-size:14px}
+.view{padding:12px;display:grid;gap:10px;align-content:start;flex:1}
+.dev,.svc{border:1px solid #d7dde3;border-radius:10px;padding:10px 12px}
+.dev{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:13px;overflow-wrap:anywhere}
+.small{font-size:13px;color:#5b6570}
+.props{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.props span{font:600 12px "IBM Plex Mono",monospace;background:#eef2f6;border-radius:6px;padding:1px 6px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts button{min-height:40px;font-size:14px;background:#f2f5f8;color:#1b1f24;border-color:#cfd6dd}
+.acts button.sub-on{background:#0a5ea8;color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:44px;min-width:56px;font-family:"IBM Plex Mono",monospace;background:#fff;color:#1b1f24;border-color:#cfd6dd}
+.wr{display:flex;gap:6px;margin-top:6px}
+.wr input{flex:1;font:16px "IBM Plex Mono",monospace;min-height:44px;border:1px solid #cfd6dd;border-radius:10px;padding:0 10px;color:#1b1f24;background:#fff}
+.nlog{font:13px/1.5 "IBM Plex Mono",monospace;background:#f6f8fa;border-radius:8px;padding:8px;max-height:130px;overflow:auto}
+.empty{color:#8a949e}
+.serial{margin-top:20px}
+#log{background:#0b0e11;color:#c9d1d9;font:13px/1.55 "IBM Plex Mono",monospace;border-radius:10px;padding:12px;height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+#log .i{color:#7ee787}#log .w{color:#e3b341}#log .d{color:#8b949e}#log .u{color:#79c0ff}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:20px}
+.legend div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px}
+.legend b{display:block}
+@media(max-width:860px){.bench{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#glow{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="band">
+  <h1>Simulador: ESP32-C6 + bleprph controlando el LED RGB por BLE</h1>
+  <p class="sub">Reproduce la práctica completa: el celular escribe <span class="mono">01/02/03/00</span> para cambiar el LED (GPIO 8) y recibe notificaciones del botón BOOT (GPIO 9). El monitor serie muestra lo que imprimiría el firmware.</p>
+  <p class="note">Simulación educativa en el navegador: no sustituye las fotos de la placa real que pide el informe.</p>
+
+  <div class="bench">
+    <section class="card" aria-label="Placa">
+      <h2>ESP32-C6-DevKitC-1 <span class="pill" id="st">Apagada</span></h2>
+      <svg id="board" viewBox="0 0 560 300" role="img" aria-label="Placa ESP32-C6-DevKitC-1 con LED RGB y botones BOOT y RESET">
+        <defs>
+          <radialGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" id="gc1" stop-color="#000" stop-opacity=".8"/><stop offset="1" id="gc2" stop-color="#000" stop-opacity="0"/></radialGradient>
+          <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f35"/><stop offset="1" stop-color="#16191c"/></linearGradient>
+        </defs>
+        <rect x="18" y="40" width="524" height="220" rx="12" fill="var(--pcb)" stroke="#2c3238" stroke-width="2"/>
+        <g id="pins"></g>
+        <rect x="6" y="122" width="54" height="56" rx="6" fill="#9aa3ab" stroke="#6b737b"/><rect x="10" y="134" width="22" height="32" rx="4" fill="#3c4248"/>
+        <text x="66" y="200" fill="#e6e6e6" font-size="11" font-family="IBM Plex Mono">USB</text>
+        <rect x="300" y="88" width="210" height="124" rx="6" fill="url(#sh)" stroke="#555c63"/>
+        <rect x="316" y="102" width="178" height="96" rx="4" fill="#cfd4d9"/>
+        <text x="405" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2125" font-family="IBM Plex Sans">ESP32-C6</text>
+        <text x="405" y="160" text-anchor="middle" font-size="11" fill="#3b4248" font-family="IBM Plex Mono">WROOM-1</text>
+        <text x="405" y="180" text-anchor="middle" font-size="10" fill="#3b4248" font-family="IBM Plex Mono">BLE 5 · Wi‑Fi 6 · 802.15.4</text>
+        <path d="M512 96h18v8h-10v10h10v8h-10v10h10v8h-18z" fill="none" stroke="var(--cu)" stroke-width="3"/>
+        <circle id="glow" cx="210" cy="112" r="46" fill="url(#g)" opacity="0" style="transition:opacity .2s"/>
+        <rect id="led" x="198" y="100" width="24" height="24" rx="3" fill="#f2f2f2" stroke="#999"/>
+        <text x="210" y="146" text-anchor="middle" fill="#e6e6e6" font-size="11" font-family="IBM Plex Mono">RGB · IO8</text>
+        <circle id="pwr" cx="150" cy="112" r="5" fill="#3a1a1a"/><text x="150" y="134" text-anchor="middle" fill="#e6e6e6" font-size="10" font-family="IBM Plex Mono">PWR</text>
+        <g id="boot" tabindex="0" role="button" aria-label="Botón BOOT, mantener para presionar" style="cursor:pointer">
+          <rect x="94" y="196" width="50" height="40" rx="4" fill="#c8ccd0" stroke="#7d848b"/>
+          <circle id="bootcap" cx="119" cy="216" r="11" fill="#2a2e33"/>
+          <text x="119" y="188" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="IBM Plex Mono">BOOT · IO9</text>
+        </g>
+        <g id="rst" tabindex="0" role="button" aria-label="Botón RESET" style="cursor:pointer">
+          <rect x="190" y="196" width="50" height="40" rx="4" fill="#c8ccd0" stroke="#7d848b"/>
+          <circle id="rstcap" cx="215" cy="216" r="11" fill="#2a2e33"/>
+          <text x="215" y="188" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="IBM Plex Mono">RST</text>
+        </g>
+      </svg>
+      <div class="hw">
+        <button class="pri" id="usb">Conectar USB (flash monitor)</button>
+        <button id="bootBtn" aria-pressed="false">Mantener BOOT</button>
+      </div>
+      <p class="note">Mantén presionado el botón BOOT de la placa (clic sostenido, o barra espaciadora con el foco en él).</p>
+    </section>
+
+    <section aria-label="Celular">
+      <div class="phone"><div class="scr">
+        <div class="bar"><span id="ttl">Escáner BLE</span><button id="scanBtn">Escanear</button></div>
+        <div class="view" id="view"></div>
+      </div></div>
+    </section>
+  </div>
+
+  <section class="card serial" aria-label="Monitor serie">
+    <h2>Monitor serie · 115200 <button id="clr">Limpiar</button></h2>
+    <div id="log" aria-live="polite"></div>
+  </section>
+
+  <div class="legend">
+    <div><b>01 → Azul</b>R=0 G=0 B=50</div>
+    <div><b>02 → Verde</b>R=0 G=50 B=0</div>
+    <div><b>03 → Rojo</b>R=50 G=0 B=0</div>
+    <div><b>00 → Apagado</b>led_strip_clear()</div>
+    <div><b>Notify BOOT</b>0x01 presionado · 0x00 suelto</div>
+  </div>
+</main>
+
+<script>
+{
+const SVC='59462f12-9543-9999-12c8-58b459a2712d', CHR='33333333-2222-2222-1111-111100000000';
+const COLORS={1:['#2f6bff','Azul'],2:['#1fd15a','Verde'],3:['#ff3b30','Rojo']};
+const S={power:false,adv:false,scanning:false,conn:false,sub:false,val:0,led:0,btn:1,t0:0,found:false,expanded:true,notes:[]};
+const $=id=>document.getElementById(id), logEl=$('log'), view=$('view');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hex=v=>'0x'+v.toString(16).padStart(2,'0').toUpperCase();
+const ms=()=>S.power?Math.round(performance.now()-S.t0):0;
+function log(lvl,tag,msg){const d=document.createElement('div');d.className=lvl.toLowerCase();d.textContent=`${lvl} (${ms()}) ${tag}: ${msg}`;logEl.appendChild(d);logEl.scrollTop=logEl.scrollHeight}
+function raw(msg,c='d'){const d=document.createElement('div');d.className=c;d.textContent=msg;logEl.appendChild(d);logEl.scrollTop=logEl.scrollHeight}
+const wait=t=>new Promise(r=>setTimeout(r,t));
+
+// pines decorativos
+$('pins').innerHTML=Array.from({length:22},(_,i)=>`<circle cx="${44+i*22}" cy="54" r="5" fill="none" stroke="var(--cu)" stroke-width="2.5"/><circle cx="${44+i*22}" cy="246" r="5" fill="none" stroke="var(--cu)" stroke-width="2.5"/>`).join('');
+
+function setLed(c){S.led=c;const col=COLORS[c];
+  $('led').setAttribute('fill',col?col[0]:'#f2f2f2');
+  $('glow').setAttribute('opacity',col?1:0);
+  if(col){$('gc1').setAttribute('stop-color',col[0]);$('gc2').setAttribute('stop-color',col[0])}
+}
+function status(){$('st').textContent=!S.power?'Apagada':S.conn?'Conectada':S.adv?'Anunciando':'Arrancando';$('st').className='pill'+(S.power?' on':'');
+  $('pwr').setAttribute('fill',S.power?'#ff4d4d':'#3a1a1a');$('usb').textContent=S.power?'Desconectar USB':'Conectar USB (flash monitor)';$('usb').className=S.power?'':'pri'}
+
+async function boot(){
+  S.t0=performance.now();S.power=true;S.adv=false;S.conn=false;S.sub=false;S.val=0;S.found=false;setLed(0);status();render();
+  raw('ESP-ROM:esp32c6-20220919');raw('rst:0x1 (POWERON),boot:0x0c (SPI_FAST_FLASH_BOOT)');
+  await wait(300);if(!S.power)return;
+  log('I','cpu_start','Pro cpu start user code');
+  log('I','app_init','Project name:     bleprph');
+  log('I','BLE_INIT','BT controller compile version');
+  log('I','NimBLE_BLE_PRPH','BLE Host Task Started');
+  log('I','led_strip','RMT 10 MHz en GPIO 8 · LED apagado');
+  log('I','main','tarea_boton_boot creada (GPIO 9, pull-up)');
+  await wait(400);if(!S.power)return;
+  log('I','NimBLE','GAP procedure initiated: advertise;');
+  raw('device name: nimble-bleprph','u');
+  S.adv=true;status();render();
+}
+function powerOff(){S.power=false;S.adv=S.conn=S.sub=false;S.found=false;setLed(0);status();render();raw('--- USB desconectado ---','w')}
+$('usb').onclick=()=>S.power?powerOff():boot();
+$('rst').onclick=()=>{if(S.power){raw('--- RESET ---','w');boot()}};
+$('rst').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('rst').onclick()}};
+$('clr').onclick=()=>{logEl.textContent=''};
+
+// Botón BOOT con anti-rebote simulado (50 ms) como tarea_boton_boot
+function press(down){
+  if((down?0:1)===S.btn)return;S.btn=down?0:1;
+  $('bootcap').setAttribute('r',down?9:11);$('bootcap').setAttribute('fill',down?'#4a5058':'#2a2e33');
+  $('bootBtn').setAttribute('aria-pressed',down);$('bootBtn').textContent=down?'Soltar BOOT':'Mantener BOOT';
+  if(!S.power)return;
+  setTimeout(()=>{const d=S.btn===0?1:0;
+    log('I','BOTON',`BOOT ${d?'presionado':'suelto'} -> notificando ${hex(d)}`);
+    if(S.conn)notify(d,'botón BOOT');
+  },50);
+}
+const bt=$('boot');
+bt.addEventListener('pointerdown',e=>{e.preventDefault();bt.setPointerCapture(e.pointerId);press(true)});
+bt.addEventListener('pointerup',()=>press(false));bt.addEventListener('pointercancel',()=>press(false));
+bt.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();press(true)}});
+bt.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')press(false)});
+$('bootBtn').onclick=()=>press(S.btn===1);
+
+// ble_gatts_notify_custom: se envía aunque el cliente no esté suscrito; la app sólo la muestra si escucha
+function notify(v,src){if(S.sub){S.notes.unshift(`${new Date().toLocaleTimeString()}  ${hex(v)}  (${src})`);S.notes=S.notes.slice(0,30);render()}}
+
+async function scan(){
+  if(S.conn){disconnect();return}
+  S.scanning=true;S.found=false;render();await wait(900);S.scanning=false;S.found=S.adv;render()
+}
+$('scanBtn').onclick=scan;
+async function connect(){
+  if(!S.adv)return;S.conn=true;S.adv=false;status();
+  log('I','NimBLE','connection established; status=0 handle=1 our_ota_addr_type=0 peer_addr_type=1');
+  log('I','main','conn_handle_actual = 1');
+  render();
+}
+function disconnect(){
+  if(!S.conn)return;S.conn=false;S.sub=false;S.notes=[];
+  log('I','NimBLE','disconnect; reason=531 handle=1');log('I','main','conn_handle_actual = BLE_HS_CONN_HANDLE_NONE');
+  log('I','NimBLE','GAP procedure initiated: advertise;');S.adv=true;S.found=false;status();render();
+}
+function write(v){
+  if(!S.conn)return;
+  log('I','NimBLE','Characteristic write; conn_handle=1 attr_handle=12');
+  S.val=v;setLed(COLORS[v]?v:0);
+  log('I','LED',`Comando recibido: ${hex(v)}${COLORS[v]?' -> '+COLORS[v][1]:' -> apagado'}`);
+  log('I','NimBLE','Notification/Indication scheduled for all subscribed peers.');
+  notify(v,'eco de escritura');
+}
+function read(){log('I','NimBLE','Characteristic read; conn_handle=1 attr_handle=12');S.lastRead=hex(S.val);render()}
+function toggleSub(){S.sub=!S.sub;log('I','NimBLE',`subscribe event; conn_handle=1 attr_handle=12 cur_notify=${S.sub?1:0}`);render()}
+
+function render(){
+  $('ttl').textContent=S.conn?'nimble-bleprph':'Escáner BLE';
+  $('scanBtn').textContent=S.conn?'Desconectar':S.scanning?'Buscando…':'Escanear';$('scanBtn').disabled=S.scanning;
+  if(!S.conn){
+    view.innerHTML=S.scanning?'<p class="small">Buscando dispositivos…</p>'
+      :S.found?`<div class="dev"><div><b>nimble-bleprph</b><div class="small mono">-52 dBm · conectable</div></div><button class="pri" id="cn">Conectar</button></div>`
+      :`<p class="small">${S.power?'Pulsa Escanear para encontrar la placa.':'La placa está apagada: conecta el USB primero.'}</p>`;
+    const cn=$('cn');if(cn)cn.onclick=connect;return;
+  }
+  view.innerHTML=`
+   <div class="svc small">Generic Access · 0x1800</div>
+   <div class="svc small">Generic Attribute · 0x1801</div>
+   <div class="svc"><b>Unknown Service</b><div class="mono small">${SVC}</div>
+     <div class="svc" style="margin-top:8px"><b>Unknown Characteristic</b><div class="mono small">${CHR}</div>
+       <div class="props"><span>READ</span><span>WRITE</span><span>NOTIFY</span><span>INDICATE</span></div>
+       <div class="small">Valor: <span class="mono">${esc(S.lastRead||'—')}</span></div>
+       <div class="acts" style="margin-top:6px">
+         <button id="rd" aria-label="Leer">↓ Leer</button>
+         <button id="sb" class="${S.sub?'sub-on':''}" aria-pressed="${S.sub}">⇊ Notify ${S.sub?'activo':'off'}</button>
+       </div>
+       <div class="small" style="margin-top:8px">↑ Escribir (BYTE / HEX)</div>
+       <div class="chips">${[1,2,3,0].map(v=>`<button data-v="${v}">${hex(v).slice(2)}</button>`).join('')}</div>
+       <form class="wr" id="wf"><input id="wi" maxlength="2" placeholder="hex, ej. 02" aria-label="Valor hex" autocomplete="off"><button class="pri" style="background:#0a5ea8;border-color:#0a5ea8">Enviar</button></form>
+     </div>
+   </div>
+   <div><div class="small">Notificaciones recibidas</div>
+     <div class="nlog">${S.notes.length?S.notes.map(n=>`<div>${esc(n)}</div>`).join(''):`<span class="empty">${S.sub?'Esperando… presiona BOOT en la placa.':'Activa Notify para escuchar.'}</span>`}</div></div>`;
+  $('rd').onclick=read;$('sb').onclick=toggleSub;
+  view.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>write(+b.dataset.v));
+  $('wf').onsubmit=e=>{e.preventDefault();const t=$('wi').value.trim();if(/^[0-9a-fA-F]{1,2}$/.test(t))write(parseInt(t,16));else{$('wi').value='';$('wi').placeholder='sólo 00–FF'}};
+}
+status();render();
+raw('Conecta la placa por USB para iniciar la simulación.','u');
+}
+</script>
+</body>
+</html>
