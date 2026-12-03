@@ -1,0 +1,73 @@
+﻿Loading defaults file /practica/firmware/monitor_http/sdkconfig.defaults...
+Loading defaults file /practica/firmware/monitor_http/sdkconfig.defaults.linux...
+NOTE: Kconfig parser version: 1
+NOTE: Kconfig defaults policy: use sdkconfig
+NOTE: Status: Finished with notifications
+NOTE: /opt/esp/idf/examples/common_components/protocol_examples_common/Kconfig.projbuild:5: EXAMPLE_CONNECT_WIFI has user-set value y from /tmp/kconfgen_tmp691d__iz but is not visible (disabled dependency)
+NOTE: /opt/esp/idf/examples/common_components/protocol_examples_common/Kconfig.projbuild:272: EXAMPLE_CONNECT_IPV6 has user-set value n from /tmp/kconfgen_tmp691d__iz but is not visible (disabled dependency)
+HINT: Disabled symbols/choices are not written into sdkconfig file. Setting their user value has no effect.
+CMake Warning at /opt/esp/idf/tools/cmake/component_validation.cmake:106 (message):
+  Private include directory
+  '/opt/esp/idf/components/bootloader_support/include' belongs to component
+  bootloader_support but is being used by component esp_partition.  It is
+  recommended to define the component dependency for esp_partition on the
+  component bootloader_support, i.e.  'idf_component_register(...
+  PRIV_REQUIRES bootloader_support)' in the CMakeLists.txt of esp_partition,
+  and specify the included directory as idf_component_register(...
+  PRIV_INCLUDE_DIRS <dir relative to component>) in the CMakeLists.txt of
+  component bootloader_support.
+Call Stack (most recent call first):
+  /opt/esp/idf/tools/cmake/component_validation.cmake:130 (__component_validation_check_include_dirs)
+  /opt/esp/idf/CMakeLists.txt:356 (__component_validation_run_checks)
+
+
+== compilado para linux ==
+I (1763602) port: Starting scheduler.
+I (1763603) MONITOR_HTTP: Iniciando monitoreo HTTP -> http://host.docker.internal:8080 cada 20 s
+IP: la del PC (simulacion: sin Wi-Fi, se usan los sockets del sistema)
+I (1763904) MONITOR_HTTP: Envio 1: T=29.23 C  RSSI=-55 dBm  RAM=266 KiB -> HTTP 200, entrada 1 (201 ms)
+I (1783905) MONITOR_HTTP: Envio 2: T=29.73 C  RSSI=-58 dBm  RAM=267 KiB -> HTTP 200, entrada 2 (202 ms)
+I (1803893) MONITOR_HTTP: Envio 3: T=30.37 C  RSSI=-59 dBm  RAM=262 KiB -> HTTP 200, entrada 3 (200 ms)
+I (1823883) MONITOR_HTTP: Envio 4: T=30.39 C  RSSI=-56 dBm  RAM=266 KiB -> HTTP 200, entrada 4 (200 ms)
+I (1843883) MONITOR_HTTP: Envio 5: T=30.36 C  RSSI=-62 dBm  RAM=268 KiB -> HTTP 200, entrada 5 (200 ms)
+I (1863874) MONITOR_HTTP: Envio 6: T=30.35 C  RSSI=-58 dBm  RAM=266 KiB -> HTTP 200, entrada 6 (201 ms)
+I (1883864) MONITOR_HTTP: Envio 7: T=29.99 C  RSSI=-60 dBm  RAM=264 KiB -> HTTP 200, entrada 7 (201 ms)
+W (1903653) MONITOR_HTTP: Lectura anomala descartada: 57.39 C (mediana 29.52 C)
+I (1903854) MONITOR_HTTP: Envio 8: T=29.52 C  RSSI=-59 dBm  RAM=264 KiB -> HTTP 200, entrada 8 (201 ms)
+I (1923844) MONITOR_HTTP: Envio 9: T=28.50 C  RSSI=-61 dBm  RAM=265 KiB -> HTTP 200, entrada 9 (201 ms)
+I (1943833) MONITOR_HTTP: Envio 10: T=27.94 C  RSSI=-62 dBm  RAM=268 KiB -> HTTP 200, entrada 10 (200 ms)
+I (1963824) MONITOR_HTTP: Envio 11: T=27.72 C  RSSI=-55 dBm  RAM=267 KiB -> HTTP 200, entrada 11 (201 ms)
+I (1983814) MONITOR_HTTP: Envio 12: T=27.49 C  RSSI=-58 dBm  RAM=264 KiB -> HTTP 200, entrada 12 (201 ms)
+I (2003804) MONITOR_HTTP: Envio 13: T=27.77 C  RSSI=-57 dBm  RAM=264 KiB -> HTTP 200, entrada 13 (201 ms)
+I (2023794) MONITOR_HTTP: Envio 14: T=28.03 C  RSSI=-60 dBm  RAM=267 KiB -> HTTP 200, entrada 14 (201 ms)
+I (2043784) MONITOR_HTTP: Envio 15: T=28.54 C  RSSI=-59 dBm  RAM=267 KiB -> HTTP 200, entrada 15 (201 ms)
+W (2063573) MONITOR_HTTP: Lectura anomala descartada: 56.93 C (mediana 29.09 C)
+I (2063773) MONITOR_HTTP: Envio 16: T=29.09 C  RSSI=-56 dBm  RAM=264 KiB -> HTTP 200, entrada 16 (200 ms)
+I (2083764) MONITOR_HTTP: Envio 17: T=29.47 C  RSSI=-61 dBm  RAM=268 KiB -> HTTP 200, entrada 17 (201 ms)
+I (2103754) MONITOR_HTTP: Envio 18: T=30.14 C  RSSI=-61 dBm  RAM=264 KiB -> HTTP 200, entrada 18 (201 ms)
+I (2123744) MONITOR_HTTP: Envio 19: T=30.33 C  RSSI=-61 dBm  RAM=264 KiB -> HTTP 200, entrada 19 (201 ms)
+I (2143734) MONITOR_HTTP: Envio 20: T=30.51 C  RSSI=-55 dBm  RAM=264 KiB -> HTTP 200, entrada 20 (201 ms)
+I (2163724) MONITOR_HTTP: Envio 21: T=30.40 C  RSSI=-60 dBm  RAM=262 KiB -> HTTP 200, entrada 21 (201 ms)
+I (2183714) MONITOR_HTTP: Envio 22: T=29.63 C  RSSI=-60 dBm  RAM=266 KiB -> HTTP 200, entrada 22 (201 ms)
+I (2203704) MONITOR_HTTP: Envio 23: T=29.26 C  RSSI=-60 dBm  RAM=265 KiB -> HTTP 200, entrada 23 (201 ms)
+W (2223493) MONITOR_HTTP: Lectura anomala descartada: 56.81 C (mediana 28.80 C)
+I (2223694) MONITOR_HTTP: Envio 24: T=28.80 C  RSSI=-61 dBm  RAM=264 KiB -> HTTP 200, entrada 24 (201 ms)
+I (2243684) MONITOR_HTTP: Envio 25: T=28.24 C  RSSI=-59 dBm  RAM=263 KiB -> HTTP 200, entrada 25 (201 ms)
+I (2263674) MONITOR_HTTP: Envio 26: T=27.75 C  RSSI=-60 dBm  RAM=266 KiB -> HTTP 200, entrada 26 (201 ms)
+I (2283663) MONITOR_HTTP: Envio 27: T=27.51 C  RSSI=-59 dBm  RAM=263 KiB -> HTTP 200, entrada 27 (200 ms)
+I (2303654) MONITOR_HTTP: Envio 28: T=27.67 C  RSSI=-58 dBm  RAM=266 KiB -> HTTP 200, entrada 28 (201 ms)
+I (2323644) MONITOR_HTTP: Envio 29: T=27.98 C  RSSI=-57 dBm  RAM=268 KiB -> HTTP 200, entrada 29 (201 ms)
+I (2343634) MONITOR_HTTP: Envio 30: T=28.42 C  RSSI=-60 dBm  RAM=264 KiB -> HTTP 200, entrada 30 (201 ms)
+I (2363624) MONITOR_HTTP: Envio 31: T=29.02 C  RSSI=-59 dBm  RAM=266 KiB -> HTTP 200, entrada 31 (201 ms)
+W (2383413) MONITOR_HTTP: Lectura anomala descartada: 57.39 C (mediana 29.83 C)
+I (2383613) MONITOR_HTTP: Envio 32: T=29.83 C  RSSI=-58 dBm  RAM=266 KiB -> HTTP 200, entrada 32 (200 ms)
+I (2403604) MONITOR_HTTP: Envio 33: T=29.97 C  RSSI=-60 dBm  RAM=267 KiB -> HTTP 200, entrada 33 (201 ms)
+I (2423593) MONITOR_HTTP: Envio 34: T=30.62 C  RSSI=-55 dBm  RAM=263 KiB -> HTTP 200, entrada 34 (200 ms)
+I (2443584) MONITOR_HTTP: Envio 35: T=30.51 C  RSSI=-58 dBm  RAM=266 KiB -> HTTP 200, entrada 35 (201 ms)
+I (2463574) MONITOR_HTTP: Envio 36: T=30.44 C  RSSI=-59 dBm  RAM=264 KiB -> HTTP 200, entrada 36 (201 ms)
+I (2483564) MONITOR_HTTP: Envio 37: T=30.11 C  RSSI=-60 dBm  RAM=265 KiB -> HTTP 200, entrada 37 (201 ms)
+I (2503553) MONITOR_HTTP: Envio 38: T=29.28 C  RSSI=-61 dBm  RAM=265 KiB -> HTTP 200, entrada 38 (200 ms)
+I (2523543) MONITOR_HTTP: Envio 39: T=28.61 C  RSSI=-60 dBm  RAM=265 KiB -> HTTP 200, entrada 39 (200 ms)
+W (2543343) MONITOR_HTTP: Lectura anomala descartada: 56.03 C (mediana 28.25 C)
+I (2543544) MONITOR_HTTP: Envio 40: T=28.25 C  RSSI=-57 dBm  RAM=266 KiB -> HTTP 200, entrada 40 (201 ms)
+I (2543544) MONITOR_HTTP: Fin: 40 aceptados, 0 rechazados, 0 sin respuesta

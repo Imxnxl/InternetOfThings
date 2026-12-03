@@ -1,0 +1,36 @@
+menu "Monitoreo HTTP"
+
+    config MONITOR_URL_SERVIDOR
+        string "URL del servidor (sin / al final)"
+        default "http://192.168.1.100:8080"
+        help
+            Servidor propio (servidor/servidor.py) en el PC de la misma red.
+            Para ThingSpeak: http://api.thingspeak.com
+
+    config MONITOR_API_KEY
+        string "Clave de escritura del canal"
+        default "CLAVE_DE_ESCRITURA"
+        help
+            La que imprime servidor.py al arrancar (o la Write API Key de
+            ThingSpeak). No es un secreto del Wi-Fi, pero tampoco se sube:
+            cambiela en menuconfig.
+
+    config MONITOR_PERIODO_S
+        int "Segundos entre envios"
+        range 1 3600
+        default 20
+        help
+            ThingSpeak gratuito acepta un dato cada 15 s como maximo; el
+            servidor propio aplica la misma regla. Con 15 s exactos los envios
+            llegan cada 14,99 s (redondeo al tick de FreeRTOS) y se rechaza
+            uno de cada dos: por eso 20 s, como en la practica de MQTT.
+
+    config MONITOR_ENVIOS
+        int "Envios antes de terminar (0 = sin fin)"
+        range 0 100000
+        default 0
+        help
+            En la placa se deja en 0. La simulacion termina despues de N
+            envios para que el registro tenga un tamano fijo.
+
+endmenu

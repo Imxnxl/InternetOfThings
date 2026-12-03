@@ -1,0 +1,8 @@
+## En el PC (target linux) no hay Wi-Fi: esp_stubs, el componente que usan los
+## ejemplos de ESP-IDF para Linux, deja example_connect() y esp_netif_init()
+## como funciones vacias, porque el PC ya esta conectado a la red.
+dependencies:
+  esp_stubs:
+    path: ${IDF_PATH}/examples/protocols/linux_stubs/esp_stubs
+    rules:
+    - if: "target in [linux]"

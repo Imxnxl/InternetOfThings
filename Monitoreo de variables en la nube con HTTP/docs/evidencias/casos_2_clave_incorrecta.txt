@@ -1,0 +1,36 @@
+﻿Loading defaults file /practica/firmware/monitor_http/sdkconfig.defaults...
+Loading defaults file /practica/firmware/monitor_http/sdkconfig.defaults.linux...
+Loading defaults file /practica/firmware/monitor_http/sdkconfig.defaults.linux...
+Loading defaults file /practica/simulacion/casos_limite.defaults...
+NOTE: Kconfig parser version: 1
+NOTE: Kconfig defaults policy: use sdkconfig
+NOTE: Status: Finished with notifications
+NOTE: /opt/esp/idf/examples/common_components/protocol_examples_common/Kconfig.projbuild:5: EXAMPLE_CONNECT_WIFI has user-set value y from /tmp/kconfgen_tmpaxbljtun but is not visible (disabled dependency)
+NOTE: /opt/esp/idf/examples/common_components/protocol_examples_common/Kconfig.projbuild:272: EXAMPLE_CONNECT_IPV6 has user-set value n from /tmp/kconfgen_tmpaxbljtun but is not visible (disabled dependency)
+HINT: Disabled symbols/choices are not written into sdkconfig file. Setting their user value has no effect.
+CMake Warning at /opt/esp/idf/tools/cmake/component_validation.cmake:106 (message):
+  Private include directory
+  '/opt/esp/idf/components/bootloader_support/include' belongs to component
+  bootloader_support but is being used by component esp_partition.  It is
+  recommended to define the component dependency for esp_partition on the
+  component bootloader_support, i.e.  'idf_component_register(...
+  PRIV_REQUIRES bootloader_support)' in the CMakeLists.txt of esp_partition,
+  and specify the included directory as idf_component_register(...
+  PRIV_INCLUDE_DIRS <dir relative to component>) in the CMakeLists.txt of
+  component bootloader_support.
+Call Stack (most recent call first):
+  /opt/esp/idf/tools/cmake/component_validation.cmake:130 (__component_validation_check_include_dirs)
+  /opt/esp/idf/CMakeLists.txt:356 (__component_validation_run_checks)
+
+
+== compilado para linux ==
+I (746307) port: Starting scheduler.
+I (746307) MONITOR_HTTP: Iniciando monitoreo HTTP -> http://host.docker.internal:8080 cada 5 s
+IP: la del PC (simulacion: sin Wi-Fi, se usan los sockets del sistema)
+W (746608) MONITOR_HTTP: Envio 1 rechazado: HTTP 400, respuesta 0 (clave incorrecta o envio muy seguido) (200 ms)
+W (751608) MONITOR_HTTP: Envio 2 rechazado: HTTP 400, respuesta 0 (clave incorrecta o envio muy seguido) (200 ms)
+W (756608) MONITOR_HTTP: Envio 3 rechazado: HTTP 400, respuesta 0 (clave incorrecta o envio muy seguido) (200 ms)
+W (761608) MONITOR_HTTP: Envio 4 rechazado: HTTP 400, respuesta 0 (clave incorrecta o envio muy seguido) (200 ms)
+W (766608) MONITOR_HTTP: Envio 5 rechazado: HTTP 400, respuesta 0 (clave incorrecta o envio muy seguido) (200 ms)
+W (771608) MONITOR_HTTP: Envio 6 rechazado: HTTP 400, respuesta 0 (clave incorrecta o envio muy seguido) (200 ms)
+I (771608) MONITOR_HTTP: Fin: 0 aceptados, 6 rechazados, 0 sin respuesta

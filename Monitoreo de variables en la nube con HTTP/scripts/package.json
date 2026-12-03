@@ -1,0 +1,12 @@
+﻿{
+  "name": "http-esp32c6-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Generacion del .docx del informe (practica de HTTP con el ESP32-C6)",
+  "scripts": {
+    "informe": "node informe_a_docx.js"
+  },
+  "dependencies": {
+    "docx": "^9.0.0"
+  }
+}

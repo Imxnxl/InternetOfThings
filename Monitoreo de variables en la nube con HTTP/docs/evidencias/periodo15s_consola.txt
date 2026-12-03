@@ -1,0 +1,73 @@
+﻿Loading defaults file /practica/firmware/monitor_http/sdkconfig.defaults...
+Loading defaults file /practica/firmware/monitor_http/sdkconfig.defaults.linux...
+NOTE: Kconfig parser version: 1
+NOTE: Kconfig defaults policy: use sdkconfig
+NOTE: Status: Finished with notifications
+NOTE: /opt/esp/idf/examples/common_components/protocol_examples_common/Kconfig.projbuild:5: EXAMPLE_CONNECT_WIFI has user-set value y from /tmp/kconfgen_tmp8pq2wjix but is not visible (disabled dependency)
+NOTE: /opt/esp/idf/examples/common_components/protocol_examples_common/Kconfig.projbuild:272: EXAMPLE_CONNECT_IPV6 has user-set value n from /tmp/kconfgen_tmp8pq2wjix but is not visible (disabled dependency)
+HINT: Disabled symbols/choices are not written into sdkconfig file. Setting their user value has no effect.
+CMake Warning at /opt/esp/idf/tools/cmake/component_validation.cmake:106 (message):
+  Private include directory
+  '/opt/esp/idf/components/bootloader_support/include' belongs to component
+  bootloader_support but is being used by component esp_partition.  It is
+  recommended to define the component dependency for esp_partition on the
+  component bootloader_support, i.e.  'idf_component_register(...
+  PRIV_REQUIRES bootloader_support)' in the CMakeLists.txt of esp_partition,
+  and specify the included directory as idf_component_register(...
+  PRIV_INCLUDE_DIRS <dir relative to component>) in the CMakeLists.txt of
+  component bootloader_support.
+Call Stack (most recent call first):
+  /opt/esp/idf/tools/cmake/component_validation.cmake:130 (__component_validation_check_include_dirs)
+  /opt/esp/idf/CMakeLists.txt:356 (__component_validation_run_checks)
+
+
+== compilado para linux ==
+I (1026886) port: Starting scheduler.
+I (1026887) MONITOR_HTTP: Iniciando monitoreo HTTP -> http://host.docker.internal:8080 cada 15 s
+IP: la del PC (simulacion: sin Wi-Fi, se usan los sockets del sistema)
+I (1027188) MONITOR_HTTP: Envio 1: T=29.02 C  RSSI=-57 dBm  RAM=266 KiB -> HTTP 200, entrada 1 (201 ms)
+W (1042188) MONITOR_HTTP: Envio 2 rechazado: HTTP 200, respuesta 0 (clave incorrecta o envio muy seguido) (201 ms)
+I (1057178) MONITOR_HTTP: Envio 3: T=29.93 C  RSSI=-62 dBm  RAM=266 KiB -> HTTP 200, entrada 2 (201 ms)
+W (1072168) MONITOR_HTTP: Envio 4 rechazado: HTTP 200, respuesta 0 (clave incorrecta o envio muy seguido) (201 ms)
+I (1087158) MONITOR_HTTP: Envio 5: T=30.51 C  RSSI=-60 dBm  RAM=266 KiB -> HTTP 200, entrada 3 (201 ms)
+W (1102148) MONITOR_HTTP: Envio 6 rechazado: HTTP 200, respuesta 0 (clave incorrecta o envio muy seguido) (201 ms)
+I (1117138) MONITOR_HTTP: Envio 7: T=30.41 C  RSSI=-60 dBm  RAM=267 KiB -> HTTP 200, entrada 4 (201 ms)
+W (1131927) MONITOR_HTTP: Lectura anomala descartada: 58.38 C (mediana 30.20 C)
+W (1132128) MONITOR_HTTP: Envio 8 rechazado: HTTP 200, respuesta 0 (clave incorrecta o envio muy seguido) (201 ms)
+I (1147118) MONITOR_HTTP: Envio 9: T=29.74 C  RSSI=-59 dBm  RAM=266 KiB -> HTTP 200, entrada 5 (201 ms)
+W (1162108) MONITOR_HTTP: Envio 10 rechazado: HTTP 200, respuesta 0 (clave incorrecta o envio muy seguido) (201 ms)
+I (1177098) MONITOR_HTTP: Envio 11: T=29.06 C  RSSI=-59 dBm  RAM=265 KiB -> HTTP 200, entrada 6 (201 ms)
+W (1192088) MONITOR_HTTP: Envio 12 rechazado: HTTP 200, respuesta 0 (clave incorrecta o envio muy seguido) (201 ms)
+I (1207078) MONITOR_HTTP: Envio 13: T=28.28 C  RSSI=-56 dBm  RAM=267 KiB -> HTTP 200, entrada 7 (201 ms)
+W (1222068) MONITOR_HTTP: Envio 14 rechazado: HTTP 200, respuesta 0 (clave incorrecta o envio muy seguido) (201 ms)
+I (1237058) MONITOR_HTTP: Envio 15: T=27.48 C  RSSI=-56 dBm  RAM=263 KiB -> HTTP 200, entrada 8 (201 ms)
+W (1251847) MONITOR_HTTP: Lectura anomala descartada: 55.48 C (mediana 27.34 C)
+W (1252048) MONITOR_HTTP: Envio 16 rechazado: HTTP 200, respuesta 0 (clave incorrecta o envio muy seguido) (201 ms)
+I (1267038) MONITOR_HTTP: Envio 17: T=27.58 C  RSSI=-56 dBm  RAM=263 KiB -> HTTP 200, entrada 9 (201 ms)
+W (1282028) MONITOR_HTTP: Envio 18 rechazado: HTTP 200, respuesta 0 (clave incorrecta o envio muy seguido) (201 ms)
+I (1297018) MONITOR_HTTP: Envio 19: T=28.16 C  RSSI=-55 dBm  RAM=265 KiB -> HTTP 200, entrada 10 (201 ms)
+W (1312008) MONITOR_HTTP: Envio 20 rechazado: HTTP 200, respuesta 0 (clave incorrecta o envio muy seguido) (201 ms)
+I (1326998) MONITOR_HTTP: Envio 21: T=28.97 C  RSSI=-55 dBm  RAM=263 KiB -> HTTP 200, entrada 11 (201 ms)
+W (1341988) MONITOR_HTTP: Envio 22 rechazado: HTTP 200, respuesta 0 (clave incorrecta o envio muy seguido) (201 ms)
+I (1356978) MONITOR_HTTP: Envio 23: T=30.02 C  RSSI=-57 dBm  RAM=266 KiB -> HTTP 200, entrada 12 (201 ms)
+W (1371767) MONITOR_HTTP: Lectura anomala descartada: 57.86 C (mediana 30.22 C)
+W (1371968) MONITOR_HTTP: Envio 24 rechazado: HTTP 200, respuesta 0 (clave incorrecta o envio muy seguido) (201 ms)
+I (1386958) MONITOR_HTTP: Envio 25: T=30.35 C  RSSI=-56 dBm  RAM=268 KiB -> HTTP 200, entrada 13 (201 ms)
+W (1401948) MONITOR_HTTP: Envio 26 rechazado: HTTP 200, respuesta 0 (clave incorrecta o envio muy seguido) (201 ms)
+I (1416938) MONITOR_HTTP: Envio 27: T=30.45 C  RSSI=-59 dBm  RAM=264 KiB -> HTTP 200, entrada 14 (201 ms)
+W (1431928) MONITOR_HTTP: Envio 28 rechazado: HTTP 200, respuesta 0 (clave incorrecta o envio muy seguido) (201 ms)
+I (1446918) MONITOR_HTTP: Envio 29: T=30.00 C  RSSI=-61 dBm  RAM=265 KiB -> HTTP 200, entrada 15 (201 ms)
+W (1461908) MONITOR_HTTP: Envio 30 rechazado: HTTP 200, respuesta 0 (clave incorrecta o envio muy seguido) (201 ms)
+I (1476898) MONITOR_HTTP: Envio 31: T=29.14 C  RSSI=-59 dBm  RAM=266 KiB -> HTTP 200, entrada 16 (201 ms)
+W (1491687) MONITOR_HTTP: Lectura anomala descartada: 56.60 C (mediana 28.71 C)
+W (1491888) MONITOR_HTTP: Envio 32 rechazado: HTTP 200, respuesta 0 (clave incorrecta o envio muy seguido) (201 ms)
+I (1506878) MONITOR_HTTP: Envio 33: T=28.24 C  RSSI=-59 dBm  RAM=264 KiB -> HTTP 200, entrada 17 (201 ms)
+W (1521868) MONITOR_HTTP: Envio 34 rechazado: HTTP 200, respuesta 0 (clave incorrecta o envio muy seguido) (201 ms)
+I (1536858) MONITOR_HTTP: Envio 35: T=27.58 C  RSSI=-61 dBm  RAM=268 KiB -> HTTP 200, entrada 18 (201 ms)
+W (1551848) MONITOR_HTTP: Envio 36 rechazado: HTTP 200, respuesta 0 (clave incorrecta o envio muy seguido) (201 ms)
+I (1566838) MONITOR_HTTP: Envio 37: T=27.51 C  RSSI=-57 dBm  RAM=264 KiB -> HTTP 200, entrada 19 (201 ms)
+W (1581839) MONITOR_HTTP: Envio 38 rechazado: HTTP 200, respuesta 0 (clave incorrecta o envio muy seguido) (202 ms)
+I (1596828) MONITOR_HTTP: Envio 39: T=28.12 C  RSSI=-60 dBm  RAM=263 KiB -> HTTP 200, entrada 20 (201 ms)
+W (1611617) MONITOR_HTTP: Lectura anomala descartada: 56.68 C (mediana 28.63 C)
+W (1611818) MONITOR_HTTP: Envio 40 rechazado: HTTP 200, respuesta 0 (clave incorrecta o envio muy seguido) (201 ms)
+I (1611818) MONITOR_HTTP: Fin: 20 aceptados, 20 rechazados, 0 sin respuesta

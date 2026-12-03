@@ -1,0 +1,154 @@
+2026-12-03T06:03:02.491+00:00 127.0.0.1 GET /channels/1/feeds.json?results=2 -> 200 cuerpo='{"channel": {"id' peticion=190B respuesta=367B
+2026-12-03T06:03:10.617+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='-1' peticion=104B respuesta=196B
+2026-12-03T06:03:16.078+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='-1' peticion=104B respuesta=196B
+2026-12-03T06:03:21.579+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='-1' peticion=104B respuesta=196B
+2026-12-03T06:03:27.080+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='-1' peticion=104B respuesta=196B
+2026-12-03T06:03:32.459+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='-1' peticion=104B respuesta=196B
+2026-12-03T06:03:32.856+00:00 127.0.0.1 GET /update?api_key=***&field1=29.02&field2=-57&field3=266 -> 200 cuerpo='1' peticion=152B respuesta=189B
+2026-12-03T06:03:37.845+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:03:43.208+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:03:47.855+00:00 127.0.0.1 GET /update?api_key=***&field1=29.40&field2=-56&field3=266 -> 200 cuerpo='0' peticion=152B respuesta=189B
+2026-12-03T06:03:48.582+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:03:53.956+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:03:59.334+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:04:02.845+00:00 127.0.0.1 GET /update?api_key=***&field1=29.93&field2=-62&field3=266 -> 200 cuerpo='2' peticion=152B respuesta=189B
+2026-12-03T06:04:04.701+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:04:10.058+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:04:15.416+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:04:17.834+00:00 127.0.0.1 GET /update?api_key=***&field1=30.26&field2=-61&field3=268 -> 200 cuerpo='0' peticion=152B respuesta=189B
+2026-12-03T06:04:20.797+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:04:26.151+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:04:31.503+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:04:32.824+00:00 127.0.0.1 GET /update?api_key=***&field1=30.51&field2=-60&field3=266 -> 200 cuerpo='3' peticion=152B respuesta=189B
+2026-12-03T06:04:36.880+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:04:42.256+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:04:47.658+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:04:47.812+00:00 127.0.0.1 GET /update?api_key=***&field1=30.45&field2=-56&field3=262 -> 200 cuerpo='0' peticion=152B respuesta=189B
+2026-12-03T06:04:53.023+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:04:58.387+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:05:02.802+00:00 127.0.0.1 GET /update?api_key=***&field1=30.41&field2=-60&field3=267 -> 200 cuerpo='4' peticion=152B respuesta=189B
+2026-12-03T06:05:03.742+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:05:09.107+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:05:14.471+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:05:17.791+00:00 127.0.0.1 GET /update?api_key=***&field1=30.20&field2=-59&field3=264 -> 200 cuerpo='0' peticion=152B respuesta=189B
+2026-12-03T06:05:19.832+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:05:25.201+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:05:30.567+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:05:32.780+00:00 127.0.0.1 GET /update?api_key=***&field1=29.74&field2=-59&field3=266 -> 200 cuerpo='5' peticion=152B respuesta=189B
+2026-12-03T06:05:35.932+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:05:41.298+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:05:46.672+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:05:47.769+00:00 127.0.0.1 GET /update?api_key=***&field1=29.49&field2=-58&field3=266 -> 200 cuerpo='0' peticion=152B respuesta=189B
+2026-12-03T06:05:52.027+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:05:57.395+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:06:02.759+00:00 127.0.0.1 GET /update?api_key=***&field1=29.06&field2=-59&field3=265 -> 200 cuerpo='6' peticion=152B respuesta=189B
+2026-12-03T06:06:02.766+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:06:08.124+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:06:13.507+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:06:17.748+00:00 127.0.0.1 GET /update?api_key=***&field1=28.60&field2=-56&field3=267 -> 200 cuerpo='0' peticion=152B respuesta=189B
+2026-12-03T06:06:18.867+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:06:24.234+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:06:29.598+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:06:32.737+00:00 127.0.0.1 GET /update?api_key=***&field1=28.28&field2=-56&field3=267 -> 200 cuerpo='7' peticion=152B respuesta=189B
+2026-12-03T06:06:34.978+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:06:40.336+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:06:45.755+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:06:47.726+00:00 127.0.0.1 GET /update?api_key=***&field1=27.80&field2=-55&field3=265 -> 200 cuerpo='0' peticion=152B respuesta=189B
+2026-12-03T06:06:51.144+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:06:56.504+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:07:01.877+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:07:02.716+00:00 127.0.0.1 GET /update?api_key=***&field1=27.48&field2=-56&field3=263 -> 200 cuerpo='8' peticion=152B respuesta=189B
+2026-12-03T06:07:07.248+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:07:12.607+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:07:17.705+00:00 127.0.0.1 GET /update?api_key=***&field1=27.34&field2=-61&field3=266 -> 200 cuerpo='0' peticion=152B respuesta=189B
+2026-12-03T06:07:17.970+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:07:23.343+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:07:28.704+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:07:32.695+00:00 127.0.0.1 GET /update?api_key=***&field1=27.58&field2=-56&field3=263 -> 200 cuerpo='9' peticion=152B respuesta=189B
+2026-12-03T06:07:34.075+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:07:39.432+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:07:44.816+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:07:47.684+00:00 127.0.0.1 GET /update?api_key=***&field1=27.82&field2=-57&field3=265 -> 200 cuerpo='0' peticion=152B respuesta=189B
+2026-12-03T06:07:50.192+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:07:55.563+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:08:01.039+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=382B
+2026-12-03T06:08:02.673+00:00 127.0.0.1 GET /update?api_key=***&field1=28.16&field2=-55&field3=265 -> 200 cuerpo='10' peticion=152B respuesta=190B
+2026-12-03T06:08:06.495+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:08:11.869+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:08:17.324+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:08:17.662+00:00 127.0.0.1 GET /update?api_key=***&field1=28.61&field2=-58&field3=266 -> 200 cuerpo='0' peticion=152B respuesta=189B
+2026-12-03T06:08:22.712+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:08:28.083+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:08:32.652+00:00 127.0.0.1 GET /update?api_key=***&field1=28.97&field2=-55&field3=263 -> 200 cuerpo='11' peticion=152B respuesta=190B
+2026-12-03T06:08:33.444+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:08:38.823+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:08:44.193+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:08:47.641+00:00 127.0.0.1 GET /update?api_key=***&field1=29.45&field2=-57&field3=264 -> 200 cuerpo='0' peticion=152B respuesta=189B
+2026-12-03T06:08:49.592+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:08:54.978+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:09:00.330+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:09:02.630+00:00 127.0.0.1 GET /update?api_key=***&field1=30.02&field2=-57&field3=266 -> 200 cuerpo='12' peticion=152B respuesta=190B
+2026-12-03T06:09:05.705+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:09:11.082+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:09:16.462+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:09:17.619+00:00 127.0.0.1 GET /update?api_key=***&field1=30.22&field2=-56&field3=266 -> 200 cuerpo='0' peticion=152B respuesta=189B
+2026-12-03T06:09:21.837+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:09:27.208+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:09:32.595+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:09:32.609+00:00 127.0.0.1 GET /update?api_key=***&field1=30.35&field2=-56&field3=268 -> 200 cuerpo='13' peticion=152B respuesta=190B
+2026-12-03T06:09:38.007+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:09:43.434+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:09:47.598+00:00 127.0.0.1 GET /update?api_key=***&field1=30.41&field2=-56&field3=263 -> 200 cuerpo='0' peticion=152B respuesta=189B
+2026-12-03T06:09:48.809+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:09:54.188+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:09:59.612+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:10:02.588+00:00 127.0.0.1 GET /update?api_key=***&field1=30.45&field2=-59&field3=264 -> 200 cuerpo='14' peticion=152B respuesta=190B
+2026-12-03T06:10:05.028+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:10:10.393+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:10:15.824+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:10:17.577+00:00 127.0.0.1 GET /update?api_key=***&field1=30.24&field2=-54&field3=262 -> 200 cuerpo='0' peticion=152B respuesta=189B
+2026-12-03T06:10:21.271+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:10:26.737+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:10:32.227+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:10:32.567+00:00 127.0.0.1 GET /update?api_key=***&field1=30.00&field2=-61&field3=265 -> 200 cuerpo='15' peticion=152B respuesta=190B
+2026-12-03T06:10:37.718+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:10:43.226+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:10:47.556+00:00 127.0.0.1 GET /update?api_key=***&field1=29.54&field2=-56&field3=265 -> 200 cuerpo='0' peticion=152B respuesta=189B
+2026-12-03T06:10:48.710+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:10:54.182+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:10:59.659+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:11:02.546+00:00 127.0.0.1 GET /update?api_key=***&field1=29.14&field2=-59&field3=266 -> 200 cuerpo='16' peticion=152B respuesta=190B
+2026-12-03T06:11:05.172+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:11:10.671+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:11:16.200+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:11:17.534+00:00 127.0.0.1 GET /update?api_key=***&field1=28.71&field2=-55&field3=266 -> 200 cuerpo='0' peticion=152B respuesta=189B
+2026-12-03T06:11:21.695+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:11:27.130+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:11:32.524+00:00 127.0.0.1 GET /update?api_key=***&field1=28.24&field2=-59&field3=264 -> 200 cuerpo='17' peticion=152B respuesta=190B
+2026-12-03T06:11:32.571+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:11:38.050+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:11:43.613+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:11:47.513+00:00 127.0.0.1 GET /update?api_key=***&field1=27.77&field2=-59&field3=267 -> 200 cuerpo='0' peticion=152B respuesta=189B
+2026-12-03T06:11:49.158+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:11:54.674+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:12:00.174+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:12:02.502+00:00 127.0.0.1 GET /update?api_key=***&field1=27.58&field2=-61&field3=268 -> 200 cuerpo='18' peticion=152B respuesta=190B
+2026-12-03T06:12:05.676+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:12:11.174+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:12:16.714+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:12:17.491+00:00 127.0.0.1 GET /update?api_key=***&field1=27.53&field2=-57&field3=263 -> 200 cuerpo='0' peticion=152B respuesta=189B
+2026-12-03T06:12:22.206+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:12:27.756+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:12:32.482+00:00 127.0.0.1 GET /update?api_key=***&field1=27.51&field2=-57&field3=264 -> 200 cuerpo='19' peticion=152B respuesta=190B
+2026-12-03T06:12:33.320+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:12:38.873+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:12:44.409+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:12:47.480+00:00 127.0.0.1 GET /update?api_key=***&field1=27.89&field2=-57&field3=262 -> 200 cuerpo='0' peticion=152B respuesta=189B
+2026-12-03T06:12:49.911+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:12:55.489+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:13:01.084+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:13:02.471+00:00 127.0.0.1 GET /update?api_key=***&field1=28.12&field2=-60&field3=263 -> 200 cuerpo='20' peticion=152B respuesta=190B
+2026-12-03T06:13:06.652+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:13:12.177+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B
+2026-12-03T06:13:17.459+00:00 127.0.0.1 GET /update?api_key=***&field1=28.63&field2=-56&field3=265 -> 200 cuerpo='0' peticion=152B respuesta=189B
+2026-12-03T06:13:17.672+00:00 127.0.0.1 GET /channels/1/feeds/last.json -> 200 cuerpo='{"created_at": "' peticion=104B respuesta=383B

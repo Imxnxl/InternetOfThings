@@ -1,0 +1,6 @@
+2026-12-03T05:57:42.622+00:00 127.0.0.1 GET /update?api_key=***&field1=29.12&field2=-60&field3=266 -> 200 cuerpo='1' peticion=152B respuesta=189B
+2026-12-03T05:57:47.535+00:00 127.0.0.1 GET /update?api_key=***&field1=29.20&field2=-56&field3=265 -> 200 cuerpo='0' peticion=152B respuesta=189B
+2026-12-03T05:57:52.525+00:00 127.0.0.1 GET /update?api_key=***&field1=29.50&field2=-59&field3=267 -> 200 cuerpo='0' peticion=152B respuesta=189B
+2026-12-03T05:57:57.515+00:00 127.0.0.1 GET /update?api_key=***&field1=29.30&field2=-61&field3=268 -> 200 cuerpo='0' peticion=152B respuesta=189B
+2026-12-03T05:58:02.505+00:00 127.0.0.1 GET /update?api_key=***&field1=29.77&field2=-61&field3=263 -> 200 cuerpo='2' peticion=152B respuesta=189B
+2026-12-03T05:58:07.494+00:00 127.0.0.1 GET /update?api_key=***&field1=29.71&field2=-56&field3=266 -> 200 cuerpo='0' peticion=152B respuesta=189B

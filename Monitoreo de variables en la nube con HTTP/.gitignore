@@ -1,0 +1,24 @@
+# ESP-IDF: lo que genera la compilacion (placa en build/, simulacion en
+# build_linux/) y los componentes que descarga el gestor de componentes.
+firmware/*/build/
+firmware/*/build_*/
+firmware/*/managed_components/
+firmware/*/dependencies.lock
+
+# sdkconfig guarda el SSID y la contrasena del Wi-Fi (menuconfig): no se sube.
+# La configuracion de partida esta en sdkconfig.defaults*.
+firmware/*/sdkconfig
+firmware/*/sdkconfig.*
+!firmware/*/sdkconfig.defaults
+!firmware/*/sdkconfig.defaults.*
+
+# Datos que el servidor guarda mientras corre (las copias para el informe
+# estan en docs/evidencias/)
+servidor/datos/
+
+# Dependencias de node para generar el .docx (npm install en scripts/)
+scripts/node_modules/
+scripts/package-lock.json
+
+# Ficheros temporales de Word mientras un documento esta abierto
+~$*

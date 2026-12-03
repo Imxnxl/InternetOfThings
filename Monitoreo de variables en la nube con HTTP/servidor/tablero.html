@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canal 1 · Monitoreo ESP32-C6</title>
+<link rel="icon" href="data:,">
+
+<style>
+  :root {
+    --pagina: #ffffff; --superficie: #fcfcfb; --tinta: #0b0b0b; --tinta-2: #52514e;
+    --tenue: #898781; --rejilla: #e1e0d9; --eje: #c3c2b7; --serie: #2a78d6;
+    --ok: #1f7a3f; --mal: #b3261e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --pagina: #141413; --superficie: #1c1c1a; --tinta: #f2f1ec; --tinta-2: #bdbbb3;
+            --tenue: #8d8b84; --rejilla: #2e2d2a; --eje: #45443f; --serie: #5b9bec;
+            --ok: #5cc285; --mal: #f08a80; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--pagina); color: var(--tinta);
+         font: 15px/1.45 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 40px; }
+  header { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline;
+           justify-content: space-between; margin-bottom: 20px; }
+  h1 { font-size: 22px; margin: 0; font-weight: 600; }
+  .sub { color: var(--tinta-2); margin: 2px 0 0; }
+  .estado { color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+  .estado b { font-weight: 600; }
+  .punto { display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+           background: var(--tenue); margin-right: 6px; vertical-align: 1px; }
+  .punto.ok { background: var(--ok); } .punto.mal { background: var(--mal); }
+  .tarjetas { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  section { background: var(--superficie); border: 1px solid var(--rejilla); border-radius: 10px;
+            padding: 14px 16px 10px; }
+  section h2 { font-size: 13px; font-weight: 600; color: var(--tinta-2); margin: 0;
+               text-transform: uppercase; letter-spacing: .04em; }
+  .valor { font-size: 32px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 2px 0 6px; }
+  .valor small { font-size: 15px; font-weight: 400; color: var(--tinta-2); margin-left: 4px; }
+  canvas { width: 100%; height: 150px; display: block; }
+  table { width: 100%; border-collapse: collapse; margin-top: 20px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--rejilla); }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--tinta-2); font-weight: 600; font-size: 13px; }
+  .nota { color: var(--tenue); font-size: 13px; margin-top: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Canal 1 · Monitoreo ESP32‑C6</h1>
+      <p class="sub">Variables recibidas por HTTP (<code>GET /update</code>) en el servidor propio</p>
+    </div>
+    <div class="estado" id="estado"><span class="punto"></span>Conectando…</div>
+  </header>
+
+  <div class="tarjetas">
+    <section><h2>Temperatura del chip</h2><div class="valor" id="v1">–</div><canvas id="g1"></canvas></section>
+    <section><h2>Señal Wi‑Fi (RSSI)</h2><div class="valor" id="v2">–</div><canvas id="g2"></canvas></section>
+    <section><h2>Memoria libre</h2><div class="valor" id="v3">–</div><canvas id="g3"></canvas></section>
+  </div>
+
+  <table>
+    <thead><tr><th>Hora</th><th>Entrada</th><th>Temperatura (°C)</th><th>RSSI (dBm)</th><th>Memoria (KiB)</th></tr></thead>
+    <tbody id="filas"></tbody>
+  </table>
+  <p class="nota">Se actualiza cada 5 s leyendo <code>/channels/1/feeds.json?results=120</code>, la misma consulta que acepta ThingSpeak.</p>
+</main>
+
+<script>
+const SERIES = [
+  { campo: "field1", valor: "v1", grafica: "g1", unidad: "°C", decimales: 2 },
+  { campo: "field2", valor: "v2", grafica: "g2", unidad: "dBm", decimales: 0 },
+  { campo: "field3", valor: "v3", grafica: "g3", unidad: "KiB", decimales: 0 },
+];
+const hora = new Intl.DateTimeFormat("es-MX", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+function dibujar(canvas, puntos, decimales) {
+  const dpr = window.devicePixelRatio || 1;
+  const ancho = canvas.clientWidth, alto = canvas.clientHeight;
+  canvas.width = ancho * dpr; canvas.height = alto * dpr;
+  const g = canvas.getContext("2d");
+  g.scale(dpr, dpr);
+  g.clearRect(0, 0, ancho, alto);
+  if (puntos.length === 0) return;
+
+  const izq = 44, der = 8, arr = 8, aba = 20;
+  const ys = puntos.map((p) => p.y);
+  let min = Math.min(...ys), max = Math.max(...ys);
+  if (max - min < 1e-9) { min -= 1; max += 1; }
+  const margen = (max - min) * 0.12; min -= margen; max += margen;
+  const t0 = puntos[0].t, t1 = Math.max(puntos[puntos.length - 1].t, t0 + 1);
+  const X = (t) => izq + (ancho - izq - der) * (t - t0) / (t1 - t0);
+  const Y = (y) => arr + (alto - arr - aba) * (1 - (y - min) / (max - min));
+
+  g.font = "11px Segoe UI, system-ui, sans-serif";
+  g.lineWidth = 1;
+  for (let i = 0; i <= 3; i++) {                           // rejilla y etiquetas
+    const v = min + (max - min) * i / 3, y = Math.round(Y(v)) + 0.5;
+    g.strokeStyle = css("--rejilla"); g.beginPath(); g.moveTo(izq, y); g.lineTo(ancho - der, y); g.stroke();
+    g.fillStyle = css("--tinta-2"); g.textAlign = "right"; g.textBaseline = "middle";
+    g.fillText(v.toFixed(decimales), izq - 6, y);
+  }
+  g.textAlign = "left"; g.textBaseline = "alphabetic";
+  g.fillText(hora.format(new Date(t0)), izq, alto - 4);
+  g.textAlign = "right";
+  g.fillText(hora.format(new Date(t1)), ancho - der, alto - 4);
+
+  g.strokeStyle = css("--serie"); g.lineWidth = 1.8; g.lineJoin = "round";
+  g.beginPath();
+  puntos.forEach((p, i) => (i ? g.lineTo(X(p.t), Y(p.y)) : g.moveTo(X(p.t), Y(p.y))));
+  g.stroke();
+  const u = puntos[puntos.length - 1];                        // ultimo punto
+  g.fillStyle = css("--serie"); g.beginPath(); g.arc(X(u.t), Y(u.y), 3, 0, 2 * Math.PI); g.fill();
+}
+
+let ultimos = [];
+function pintar() {
+  for (const s of SERIES) {
+    const puntos = ultimos.filter((e) => e[s.campo] !== null)
+      .map((e) => ({ t: Date.parse(e.created_at), y: Number(e[s.campo]) }));
+    const u = puntos[puntos.length - 1];
+    document.getElementById(s.valor).innerHTML =
+      u ? `${u.y.toFixed(s.decimales)}<small>${s.unidad}</small>` : "–";
+    dibujar(document.getElementById(s.grafica), puntos, s.decimales);
+  }
+  document.getElementById("filas").innerHTML = ultimos.slice(-8).reverse().map((e) =>
+    `<tr><td>${hora.format(new Date(e.created_at))}</td><td>${e.entry_id}</td>` +
+    `<td>${Number(e.field1).toFixed(2)}</td><td>${e.field2 ?? "–"}</td><td>${e.field3 ?? "–"}</td></tr>`).join("");
+}
+
+async function actualizar() {
+  const estado = document.getElementById("estado");
+  try {
+    const r = await fetch("/channels/1/feeds.json?results=120", { cache: "no-store" });
+    const datos = await r.json();
+    ultimos = datos.feeds;
+    const u = ultimos[ultimos.length - 1];
+    estado.innerHTML = `<span class="punto ok"></span><b>${datos.channel.last_entry_id}</b> entradas` +
+      (u ? ` · última a las ${hora.format(new Date(u.created_at))}` : "");
+    pintar();
+  } catch (e) {
+    estado.innerHTML = `<span class="punto mal"></span>Sin conexión con el servidor`;
+  }
+}
+actualizar();
+setInterval(actualizar, 5000);
+addEventListener("resize", pintar);
+</script>
+</body>
+</html>

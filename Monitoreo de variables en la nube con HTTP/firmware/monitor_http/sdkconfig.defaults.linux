@@ -1,0 +1,8 @@
+# Simulacion en el PC (target linux de ESP-IDF), dentro del contenedor Docker
+# de Espressif. host.docker.internal es el PC con Windows, donde corre
+# servidor/servidor.py. La clave es la que simulacion/simular.ps1 le pasa al
+# servidor con --clave.
+CONFIG_MONITOR_URL_SERVIDOR="http://host.docker.internal:8080"
+CONFIG_MONITOR_API_KEY="SIMULACION0HTTP0"
+# 40 envios cada 20 s = 13 minutos de registro, y despues termina.
+CONFIG_MONITOR_ENVIOS=40

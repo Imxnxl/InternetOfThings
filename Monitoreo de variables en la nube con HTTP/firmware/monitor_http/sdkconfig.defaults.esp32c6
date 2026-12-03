@@ -1,0 +1,4 @@
+# Placa ESP32-C6. Con Wi-Fi y el cliente HTTP el programa pasa de 1 MB, el
+# tamano de la particion por defecto. Esta tabla deja 1,5 MB para el programa
+# y cabe en una flash de 2 MB (la placa tiene 16 MB). Igual que en MQTT.
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y

@@ -1,0 +1,4 @@
+# Casos limite: un envio cada 5 s (el servidor exige 15 s entre entradas) y
+# solo 6 envios. Se agrega a sdkconfig.defaults y sdkconfig.defaults.linux.
+CONFIG_MONITOR_PERIODO_S=5
+CONFIG_MONITOR_ENVIOS=6

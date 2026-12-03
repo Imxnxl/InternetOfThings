@@ -1,0 +1,30 @@
+# Compilacion para la placa: idf.py set-target esp32c6 && idf.py build && idf.py size
+# ESP-IDF v6.1 (contenedor espressif/idf:v6.1), 2026-12-03
+
+## Tamano del programa frente a la particion (check_sizes.py)
+monitor_http.bin binary size 0x103450 bytes. Smallest app partition is 0x177000 bytes. 0x73bb0 bytes (31%) free.
+
+## Tabla de particiones (CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y)
+nvs,data,nvs,0x9000,24K,
+phy_init,data,phy,0xf000,4K,
+factory,app,factory,0x10000,1500K,
+
+## idf.py size
+                            Memory Type Usage Summary                             
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Memory Type/Section ┃ Used [bytes] ┃ Used [%] ┃ Remain [bytes] ┃ Total [bytes] ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ Flash Code          │       945922 │          │                │               │
+│    .text            │       795186 │          │                │               │
+│    .rodata          │       150200 │          │                │               │
+│    .init_array      │          264 │          │                │               │
+│    .appdesc         │          256 │          │                │               │
+│    .tdata           │           16 │          │                │               │
+│ DIRAM               │       140191 │    31.01 │         311921 │        452112 │
+│    .text            │        99944 │    22.11 │                │               │
+│    .bss             │        24248 │     5.36 │                │               │
+│    .data            │        15999 │     3.54 │                │               │
+│ LP SRAM             │           24 │     0.15 │          16360 │         16384 │
+│    .rtc_reserved    │           24 │     0.15 │                │               │
+└─────────────────────┴──────────────┴──────────┴────────────────┴───────────────┘
+Total image size: 1061601 bytes (.bin may be padded larger)
